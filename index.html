@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - FitFusion</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f7f6;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #131B2B;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #7A869A;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #E5E9F0;
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: #F8FAFC;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #009688;
+            background-color: #FFFFFF;
+        }
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #e43f3f;
+        }
+        .footer-text {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #B0B9C9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Delete Your Account</h2>
+        <p>We're sad to see you go. Please let us know why you're leaving so we can improve FitFusion.</p>
+        <form id="deleteForm" onsubmit="return handleDelete(event)">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <textarea id="reason" placeholder="Reason for leaving (Optional)"></textarea>
+            <button type="submit">Delete My Account</button>
+        </form>
+        <p class="footer-text">This action is permanent and cannot be undone.</p>
+    </div>
+
+    <script>
+        function handleDelete(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            document.body.innerHTML = `
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; font-family: 'Segoe UI', sans-serif; text-align: center; padding: 20px;">
+                    <h1 style="color: #131B2B;">Request Received</h1>
+                    <p style="color: #7A869A; font-size: 18px;">Goodbye, ${name}. Your account deletion request has been received and will be processed within 48 hours.</p>
+                    <a href="/" style="margin-top: 20px; color: #009688; text-decoration: none; font-weight: bold;">Back to Home</a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
